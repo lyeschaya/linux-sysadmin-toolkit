@@ -1,0 +1,7 @@
+# Format: username,fullname,groups,ssh_pubkey
+# Les groupes sont séparés par ':'
+# La colonne ssh_pubkey est optionnelle
+
+jdupont,Jean Dupont,sudo:docker,ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExempleClePub jdupont@pc
+mmartin,Marie Martin,docker,
+aadmin,Alice Admin,sudo:docker:adm,ssh-rsa AAAAB3NzaC1yc2EAAAABIwAAAQEA... aadmin@server

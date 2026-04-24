@@ -1,0 +1,11 @@
+*.log
+*.bak
+*.bak.*
+/var/
+reports/
+# Fichiers sensibles
+*password*
+*secret*
+*.pem
+*.key
+users.csv

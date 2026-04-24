@@ -1,0 +1,38 @@
+# Exemple de crontab pour linux-sysadmin-toolkit
+# Installer avec : crontab -e  (en root)
+# Adapter les chemins selon votre installation
+
+TOOLKIT=/opt/linux-sysadmin-toolkit
+MAILTO=""
+
+# ── Monitoring ────────────────────────────────────────────────────────────────
+# Vérification disque toutes les heures
+0 * * * *  root  $TOOLKIT/monitoring/disk-alert.sh >> /var/log/disk-alert.log 2>&1
+
+# Dashboard santé toutes les 5 min (log uniquement)
+*/5 * * * * root  $TOOLKIT/monitoring/system-health.sh >> /var/log/system-health.log 2>&1
+
+# Surveillance processus toutes les 2 minutes
+*/2 * * * * root  $TOOLKIT/monitoring/process-monitor.sh /etc/process-monitor.conf 2>&1
+
+# ── Backup ────────────────────────────────────────────────────────────────────
+# Sauvegarde complète le dimanche à 2h
+0 2 * * 0  root  BACKUP_SOURCE=/home BACKUP_DEST=/backup $TOOLKIT/backup/backup.sh --full
+
+# Sauvegarde incrémentale du lundi au samedi à 2h
+0 2 * * 1-6 root  BACKUP_SOURCE=/home BACKUP_DEST=/backup $TOOLKIT/backup/backup.sh
+
+# ── Maintenance ───────────────────────────────────────────────────────────────
+# Nettoyage hebdomadaire le dimanche à 3h
+0 3 * * 0  root  $TOOLKIT/maintenance/cleanup.sh >> /var/log/cleanup.log 2>&1
+
+# Rapport de santé quotidien à 6h
+0 6 * * *  root  $TOOLKIT/maintenance/health-report.sh
+
+# ── Sécurité ─────────────────────────────────────────────────────────────────
+# Audit de sécurité mensuel
+0 4 1 * *  root  $TOOLKIT/security/audit.sh > /var/log/reports/monthly-audit.txt 2>&1
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+# Analyse des logs chaque nuit à 1h
+0 1 * * *  root  $TOOLKIT/logs/log-analyzer.sh

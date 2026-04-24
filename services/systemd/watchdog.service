@@ -1,0 +1,16 @@
+[Unit]
+Description=Service Watchdog — redémarre les services critiques automatiquement
+After=network.target
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/watchdog.conf
+ExecStart=/opt/linux-sysadmin-toolkit/services/watchdog.sh
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=watchdog
+
+[Install]
+WantedBy=multi-user.target
